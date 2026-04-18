@@ -2,10 +2,8 @@ package handlers
 
 import (
 	"claude_server/jobs/domain"
-	"claude_server/jobs/usecases"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"time"
 )
@@ -25,7 +23,6 @@ type JobResponse struct {
 }
 
 func (h *CreateJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
-	fmt.Println("Create Job Handler")
 	var req JobRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		w.WriteHeader(http.StatusBadRequest)
@@ -35,8 +32,7 @@ func (h *CreateJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	j, err := h.uc.Execute(r.Context(), req.Status)
 
 	if err != nil {
-		fmt.Printf("%v\n", err)
-		if errors.Is(err, usecases.ErrJobInvalidData) {
+		if errors.Is(err, domain.ErrJobInvalidData) {
 			w.WriteHeader(http.StatusBadRequest)
 			return
 		}

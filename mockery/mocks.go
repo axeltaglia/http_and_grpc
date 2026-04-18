@@ -2,11 +2,11 @@
 // github.com/vektra/mockery
 // template: testify
 
-package mocks
+package domain
 
 import (
 	"claude_server/jobs/domain"
-
+	"context"
 
 	mock "github.com/stretchr/testify/mock"
 )
