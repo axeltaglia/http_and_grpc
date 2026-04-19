@@ -6,18 +6,22 @@ import (
 )
 
 type ApiServer struct {
-	mux              *http.ServeMux
-	CreateJobHandler *handlers.CreateJobHandler
+	mux                *http.ServeMux
+	CreateJobHandler   *handlers.CreateJobHandler
+	RetrieveJobHandler *handlers.RetrieveJobHandler
 }
 
 func (api *ApiServer) Run(addr string) error {
 	api.mux.HandleFunc("POST /jobs", api.CreateJobHandler.Handle)
+	api.mux.HandleFunc("GET /jobs/{id}", api.RetrieveJobHandler.Handle)
+
 	return http.ListenAndServe(addr, api.mux)
 }
 
-func NewApiServer(createJobHandler *handlers.CreateJobHandler) *ApiServer {
+func NewApiServer(createJobHandler *handlers.CreateJobHandler, retrieveJobHandler *handlers.RetrieveJobHandler) *ApiServer {
 	return &ApiServer{
-		mux:              http.NewServeMux(),
-		CreateJobHandler: createJobHandler,
+		mux:                http.NewServeMux(),
+		CreateJobHandler:   createJobHandler,
+		RetrieveJobHandler: retrieveJobHandler,
 	}
 }

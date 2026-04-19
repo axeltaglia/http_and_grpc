@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 	"os"
 )
 
@@ -20,8 +21,16 @@ func main() {
 	}
 	defer pool.Close()
 
-	createJobHandler := handlers.NewCreateJobHandler(usecases.NewCreateJobUsecase(repository.NewPgJobRepository(pool)))
-	apiServer := server.NewApiServer(createJobHandler)
+	rdb := redis.NewClient(&redis.Options{
+		Addr:     "localhost:6379",
+		Password: "",
+		DB:       0,
+	})
+	defer rdb.Close()
+
+	createJobHandler := handlers.NewCreateJobHandler(usecases.NewCreateJobUsecase(repository.NewRedisRepository(rdb, repository.NewPgJobRepository(pool))))
+	retrieveJobHandler := handlers.NewRetrieveJobHandler(usecases.NewRetrieveJobByIdUsecase(repository.NewRedisRepository(rdb, repository.NewPgJobRepository(pool))))
+	apiServer := server.NewApiServer(createJobHandler, retrieveJobHandler)
 	fmt.Println("Running API server...")
 	err := apiServer.Run(":8080")
 	if err != nil {
