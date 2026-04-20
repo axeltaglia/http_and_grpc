@@ -1,6 +1,8 @@
 package main
 
 import (
+	grpc2 "claude_server/jobs/grpc"
+	"claude_server/jobs/grpc/generated"
 	"claude_server/jobs/handlers"
 	"claude_server/jobs/repository"
 	"claude_server/jobs/usecases"
@@ -9,6 +11,10 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
+	"log"
+	"net"
 	"os"
 )
 
@@ -27,14 +33,37 @@ func main() {
 		DB:       0,
 	})
 	defer rdb.Close()
+	pgRepo := repository.NewPgJobRepository(pool)
+	cachedRepo := repository.NewRedisRepository(rdb, pgRepo)
 
-	createJobHandler := handlers.NewCreateJobHandler(usecases.NewCreateJobUsecase(repository.NewRedisRepository(rdb, repository.NewPgJobRepository(pool))))
-	retrieveJobHandler := handlers.NewRetrieveJobHandler(usecases.NewRetrieveJobByIdUsecase(repository.NewRedisRepository(rdb, repository.NewPgJobRepository(pool))))
+	createJobUsecase := usecases.NewCreateJobUsecase(cachedRepo)
+	retrieveJobUsecase := usecases.NewRetrieveJobByIdUsecase(cachedRepo)
+
+	createJobHandler := handlers.NewCreateJobHandler(createJobUsecase)
+	retrieveJobHandler := handlers.NewRetrieveJobHandler(retrieveJobUsecase)
 	apiServer := server.NewApiServer(createJobHandler, retrieveJobHandler)
-	fmt.Println("Running API server...")
-	err := apiServer.Run(":8080")
+
+	// gRPC server
+	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
-		fmt.Printf("%v\n", err)
+		log.Fatalf("failed to listen: %v", err)
+	}
+
+	grpcServer := grpc.NewServer()
+	reflection.Register(grpcServer)
+	generated.RegisterJobServiceServer(grpcServer, grpc2.NewJobGrpcServer(createJobUsecase, retrieveJobUsecase))
+
+	go func() {
+		if grpErr := grpcServer.Serve(lis); grpErr != nil {
+			log.Fatalf("failed to serve: %v", grpErr)
+		}
+	}()
+
+	// HTTP server
+	fmt.Println("Running API server...")
+	httpErr := apiServer.Run(":8080")
+	if httpErr != nil {
+		fmt.Printf("%v\n", httpErr)
 		os.Exit(1)
 	}
 }
