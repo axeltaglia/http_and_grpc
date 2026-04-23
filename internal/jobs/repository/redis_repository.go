@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"claude_server/jobs/domain"
+	domain2 "claude_server/internal/jobs/domain"
 	"context"
 	"encoding/json"
 	"errors"
@@ -15,7 +15,7 @@ const cacheTTL = 60 * time.Second
 
 type RedisRepository struct {
 	redisClient *redis.Client
-	db          domain.Repository
+	db          domain2.Repository
 }
 
 type JobDTO struct {
@@ -24,11 +24,11 @@ type JobDTO struct {
 	CreatedAt time.Time `json:"createdAt"`
 }
 
-func (r *RedisRepository) Create(ctx context.Context, job *domain.Job) (*domain.Job, error) {
+func (r *RedisRepository) Create(ctx context.Context, job *domain2.Job) (*domain2.Job, error) {
 	return r.db.Create(ctx, job)
 }
 
-func (r *RedisRepository) RetrieveByID(ctx context.Context, id int) (*domain.Job, error) {
+func (r *RedisRepository) RetrieveByID(ctx context.Context, id int) (*domain2.Job, error) {
 	result, err := r.redisClient.Get(ctx, fmt.Sprintf("job:%d", id)).Result()
 
 	if err != nil {
@@ -64,18 +64,18 @@ func (r *RedisRepository) RetrieveByID(ctx context.Context, id int) (*domain.Job
 	if err != nil {
 		return nil, err
 	}
-	job, rhErr := domain.RehydrateJob(jobDTO.Id, jobDTO.Status, jobDTO.CreatedAt)
+	job, rhErr := domain2.RehydrateJob(jobDTO.Id, jobDTO.Status, jobDTO.CreatedAt)
 	if rhErr != nil {
 		return nil, rhErr
 	}
 	return job, nil
 }
 
-func (r *RedisRepository) RetrieveAll(ctx context.Context) ([]*domain.Job, error) {
+func (r *RedisRepository) RetrieveAll(ctx context.Context) ([]*domain2.Job, error) {
 	return r.db.RetrieveAll(ctx)
 }
 
-func (r *RedisRepository) Update(ctx context.Context, job *domain.Job) (*domain.Job, error) {
+func (r *RedisRepository) Update(ctx context.Context, job *domain2.Job) (*domain2.Job, error) {
 	job, dbErr := r.db.Update(ctx, job)
 	if dbErr != nil {
 		return nil, dbErr
@@ -100,7 +100,7 @@ func (r *RedisRepository) Update(ctx context.Context, job *domain.Job) (*domain.
 	return job, nil
 }
 
-func NewRedisRepository(redis *redis.Client, db domain.Repository) *RedisRepository {
+func NewRedisRepository(redis *redis.Client, db domain2.Repository) *RedisRepository {
 	return &RedisRepository{
 		redisClient: redis,
 		db:          db,

@@ -1,14 +1,14 @@
 package server
 
 import (
-	"claude_server/jobs/handlers"
+	handlers2 "claude_server/internal/jobs/handlers"
 	"net/http"
 )
 
 type ApiServer struct {
 	mux                *http.ServeMux
-	CreateJobHandler   *handlers.CreateJobHandler
-	RetrieveJobHandler *handlers.RetrieveJobHandler
+	CreateJobHandler   *handlers2.CreateJobHandler
+	RetrieveJobHandler *handlers2.RetrieveJobHandler
 }
 
 func (api *ApiServer) Run(addr string) error {
@@ -18,7 +18,7 @@ func (api *ApiServer) Run(addr string) error {
 	return http.ListenAndServe(addr, api.mux)
 }
 
-func NewApiServer(createJobHandler *handlers.CreateJobHandler, retrieveJobHandler *handlers.RetrieveJobHandler) *ApiServer {
+func NewApiServer(createJobHandler *handlers2.CreateJobHandler, retrieveJobHandler *handlers2.RetrieveJobHandler) *ApiServer {
 	return &ApiServer{
 		mux:                http.NewServeMux(),
 		CreateJobHandler:   createJobHandler,

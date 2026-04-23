@@ -5,7 +5,7 @@
 package domain
 
 import (
-	"claude_server/jobs/domain"
+	domain2 "claude_server/internal/jobs/domain"
 	"context"
 
 	mock "github.com/stretchr/testify/mock"
@@ -39,24 +39,24 @@ func (_m *MockCreateJobUsecase) EXPECT() *MockCreateJobUsecase_Expecter {
 }
 
 // Execute provides a mock function for the type MockCreateJobUsecase
-func (_mock *MockCreateJobUsecase) Execute(ctx context.Context, status domain.Status) (domain.CreateJobOutput, error) {
+func (_mock *MockCreateJobUsecase) Execute(ctx context.Context, status domain2.Status) (domain2.CreateJobOutput, error) {
 	ret := _mock.Called(ctx, status)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Execute")
 	}
 
-	var r0 domain.CreateJobOutput
+	var r0 domain2.CreateJobOutput
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, domain.Status) (domain.CreateJobOutput, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, domain2.Status) (domain2.CreateJobOutput, error)); ok {
 		return returnFunc(ctx, status)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, domain.Status) domain.CreateJobOutput); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, domain2.Status) domain2.CreateJobOutput); ok {
 		r0 = returnFunc(ctx, status)
 	} else {
-		r0 = ret.Get(0).(domain.CreateJobOutput)
+		r0 = ret.Get(0).(domain2.CreateJobOutput)
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, domain.Status) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, domain2.Status) error); ok {
 		r1 = returnFunc(ctx, status)
 	} else {
 		r1 = ret.Error(1)
@@ -76,15 +76,15 @@ func (_e *MockCreateJobUsecase_Expecter) Execute(ctx interface{}, status interfa
 	return &MockCreateJobUsecase_Execute_Call{Call: _e.mock.On("Execute", ctx, status)}
 }
 
-func (_c *MockCreateJobUsecase_Execute_Call) Run(run func(ctx context.Context, status domain.Status)) *MockCreateJobUsecase_Execute_Call {
+func (_c *MockCreateJobUsecase_Execute_Call) Run(run func(ctx context.Context, status domain2.Status)) *MockCreateJobUsecase_Execute_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 domain.Status
+		var arg1 domain2.Status
 		if args[1] != nil {
-			arg1 = args[1].(domain.Status)
+			arg1 = args[1].(domain2.Status)
 		}
 		run(
 			arg0,
@@ -94,12 +94,12 @@ func (_c *MockCreateJobUsecase_Execute_Call) Run(run func(ctx context.Context, s
 	return _c
 }
 
-func (_c *MockCreateJobUsecase_Execute_Call) Return(createJobOutput domain.CreateJobOutput, err error) *MockCreateJobUsecase_Execute_Call {
+func (_c *MockCreateJobUsecase_Execute_Call) Return(createJobOutput domain2.CreateJobOutput, err error) *MockCreateJobUsecase_Execute_Call {
 	_c.Call.Return(createJobOutput, err)
 	return _c
 }
 
-func (_c *MockCreateJobUsecase_Execute_Call) RunAndReturn(run func(ctx context.Context, status domain.Status) (domain.CreateJobOutput, error)) *MockCreateJobUsecase_Execute_Call {
+func (_c *MockCreateJobUsecase_Execute_Call) RunAndReturn(run func(ctx context.Context, status domain2.Status) (domain2.CreateJobOutput, error)) *MockCreateJobUsecase_Execute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -132,26 +132,26 @@ func (_m *MockRepository) EXPECT() *MockRepository_Expecter {
 }
 
 // Create provides a mock function for the type MockRepository
-func (_mock *MockRepository) Create(ctx context.Context, job *domain.Job) (*domain.Job, error) {
+func (_mock *MockRepository) Create(ctx context.Context, job *domain2.Job) (*domain2.Job, error) {
 	ret := _mock.Called(ctx, job)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Create")
 	}
 
-	var r0 *domain.Job
+	var r0 *domain2.Job
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain.Job) (*domain.Job, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain2.Job) (*domain2.Job, error)); ok {
 		return returnFunc(ctx, job)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain.Job) *domain.Job); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain2.Job) *domain2.Job); ok {
 		r0 = returnFunc(ctx, job)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*domain.Job)
+			r0 = ret.Get(0).(*domain2.Job)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *domain.Job) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *domain2.Job) error); ok {
 		r1 = returnFunc(ctx, job)
 	} else {
 		r1 = ret.Error(1)
@@ -171,15 +171,15 @@ func (_e *MockRepository_Expecter) Create(ctx interface{}, job interface{}) *Moc
 	return &MockRepository_Create_Call{Call: _e.mock.On("Create", ctx, job)}
 }
 
-func (_c *MockRepository_Create_Call) Run(run func(ctx context.Context, job *domain.Job)) *MockRepository_Create_Call {
+func (_c *MockRepository_Create_Call) Run(run func(ctx context.Context, job *domain2.Job)) *MockRepository_Create_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *domain.Job
+		var arg1 *domain2.Job
 		if args[1] != nil {
-			arg1 = args[1].(*domain.Job)
+			arg1 = args[1].(*domain2.Job)
 		}
 		run(
 			arg0,
@@ -189,34 +189,34 @@ func (_c *MockRepository_Create_Call) Run(run func(ctx context.Context, job *dom
 	return _c
 }
 
-func (_c *MockRepository_Create_Call) Return(job1 *domain.Job, err error) *MockRepository_Create_Call {
+func (_c *MockRepository_Create_Call) Return(job1 *domain2.Job, err error) *MockRepository_Create_Call {
 	_c.Call.Return(job1, err)
 	return _c
 }
 
-func (_c *MockRepository_Create_Call) RunAndReturn(run func(ctx context.Context, job *domain.Job) (*domain.Job, error)) *MockRepository_Create_Call {
+func (_c *MockRepository_Create_Call) RunAndReturn(run func(ctx context.Context, job *domain2.Job) (*domain2.Job, error)) *MockRepository_Create_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // RetrieveAll provides a mock function for the type MockRepository
-func (_mock *MockRepository) RetrieveAll(ctx context.Context) ([]*domain.Job, error) {
+func (_mock *MockRepository) RetrieveAll(ctx context.Context) ([]*domain2.Job, error) {
 	ret := _mock.Called(ctx)
 
 	if len(ret) == 0 {
 		panic("no return value specified for RetrieveAll")
 	}
 
-	var r0 []*domain.Job
+	var r0 []*domain2.Job
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context) ([]*domain.Job, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ([]*domain2.Job, error)); ok {
 		return returnFunc(ctx)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context) []*domain.Job); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context) []*domain2.Job); ok {
 		r0 = returnFunc(ctx)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]*domain.Job)
+			r0 = ret.Get(0).([]*domain2.Job)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context) error); ok {
@@ -251,34 +251,34 @@ func (_c *MockRepository_RetrieveAll_Call) Run(run func(ctx context.Context)) *M
 	return _c
 }
 
-func (_c *MockRepository_RetrieveAll_Call) Return(jobs []*domain.Job, err error) *MockRepository_RetrieveAll_Call {
+func (_c *MockRepository_RetrieveAll_Call) Return(jobs []*domain2.Job, err error) *MockRepository_RetrieveAll_Call {
 	_c.Call.Return(jobs, err)
 	return _c
 }
 
-func (_c *MockRepository_RetrieveAll_Call) RunAndReturn(run func(ctx context.Context) ([]*domain.Job, error)) *MockRepository_RetrieveAll_Call {
+func (_c *MockRepository_RetrieveAll_Call) RunAndReturn(run func(ctx context.Context) ([]*domain2.Job, error)) *MockRepository_RetrieveAll_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // RetrieveByID provides a mock function for the type MockRepository
-func (_mock *MockRepository) RetrieveByID(ctx context.Context, id int) (*domain.Job, error) {
+func (_mock *MockRepository) RetrieveByID(ctx context.Context, id int) (*domain2.Job, error) {
 	ret := _mock.Called(ctx, id)
 
 	if len(ret) == 0 {
 		panic("no return value specified for RetrieveByID")
 	}
 
-	var r0 *domain.Job
+	var r0 *domain2.Job
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) (*domain.Job, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) (*domain2.Job, error)); ok {
 		return returnFunc(ctx, id)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) *domain.Job); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) *domain2.Job); ok {
 		r0 = returnFunc(ctx, id)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*domain.Job)
+			r0 = ret.Get(0).(*domain2.Job)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(context.Context, int) error); ok {
@@ -319,37 +319,37 @@ func (_c *MockRepository_RetrieveByID_Call) Run(run func(ctx context.Context, id
 	return _c
 }
 
-func (_c *MockRepository_RetrieveByID_Call) Return(job *domain.Job, err error) *MockRepository_RetrieveByID_Call {
+func (_c *MockRepository_RetrieveByID_Call) Return(job *domain2.Job, err error) *MockRepository_RetrieveByID_Call {
 	_c.Call.Return(job, err)
 	return _c
 }
 
-func (_c *MockRepository_RetrieveByID_Call) RunAndReturn(run func(ctx context.Context, id int) (*domain.Job, error)) *MockRepository_RetrieveByID_Call {
+func (_c *MockRepository_RetrieveByID_Call) RunAndReturn(run func(ctx context.Context, id int) (*domain2.Job, error)) *MockRepository_RetrieveByID_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // Update provides a mock function for the type MockRepository
-func (_mock *MockRepository) Update(ctx context.Context, job *domain.Job) (*domain.Job, error) {
+func (_mock *MockRepository) Update(ctx context.Context, job *domain2.Job) (*domain2.Job, error) {
 	ret := _mock.Called(ctx, job)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Update")
 	}
 
-	var r0 *domain.Job
+	var r0 *domain2.Job
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain.Job) (*domain.Job, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain2.Job) (*domain2.Job, error)); ok {
 		return returnFunc(ctx, job)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain.Job) *domain.Job); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *domain2.Job) *domain2.Job); ok {
 		r0 = returnFunc(ctx, job)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*domain.Job)
+			r0 = ret.Get(0).(*domain2.Job)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *domain.Job) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *domain2.Job) error); ok {
 		r1 = returnFunc(ctx, job)
 	} else {
 		r1 = ret.Error(1)
@@ -369,15 +369,15 @@ func (_e *MockRepository_Expecter) Update(ctx interface{}, job interface{}) *Moc
 	return &MockRepository_Update_Call{Call: _e.mock.On("Update", ctx, job)}
 }
 
-func (_c *MockRepository_Update_Call) Run(run func(ctx context.Context, job *domain.Job)) *MockRepository_Update_Call {
+func (_c *MockRepository_Update_Call) Run(run func(ctx context.Context, job *domain2.Job)) *MockRepository_Update_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *domain.Job
+		var arg1 *domain2.Job
 		if args[1] != nil {
-			arg1 = args[1].(*domain.Job)
+			arg1 = args[1].(*domain2.Job)
 		}
 		run(
 			arg0,
@@ -387,12 +387,12 @@ func (_c *MockRepository_Update_Call) Run(run func(ctx context.Context, job *dom
 	return _c
 }
 
-func (_c *MockRepository_Update_Call) Return(job1 *domain.Job, err error) *MockRepository_Update_Call {
+func (_c *MockRepository_Update_Call) Return(job1 *domain2.Job, err error) *MockRepository_Update_Call {
 	_c.Call.Return(job1, err)
 	return _c
 }
 
-func (_c *MockRepository_Update_Call) RunAndReturn(run func(ctx context.Context, job *domain.Job) (*domain.Job, error)) *MockRepository_Update_Call {
+func (_c *MockRepository_Update_Call) RunAndReturn(run func(ctx context.Context, job *domain2.Job) (*domain2.Job, error)) *MockRepository_Update_Call {
 	_c.Call.Return(run)
 	return _c
 }

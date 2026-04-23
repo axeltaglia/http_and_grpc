@@ -1,8 +1,8 @@
 package grpc
 
 import (
-	"claude_server/jobs/domain"
-	"claude_server/jobs/grpc/generated"
+	domain2 "claude_server/internal/jobs/domain"
+	generated2 "claude_server/internal/jobs/grpc/generated"
 	"context"
 	"errors"
 	"google.golang.org/grpc/codes"
@@ -11,20 +11,20 @@ import (
 )
 
 type JobGrpcServer struct {
-	generated.UnimplementedJobServiceServer
-	crtJobUc domain.CreateJobUsecase
-	rtrJobUc domain.RetrieveJobByIdUsecase
+	generated2.UnimplementedJobServiceServer
+	crtJobUc domain2.CreateJobUsecase
+	rtrJobUc domain2.RetrieveJobByIdUsecase
 }
 
-func (s *JobGrpcServer) CreateJob(ctx context.Context, req *generated.CreateJobRequest) (*generated.CreateJobResponse, error) {
-	newStatus, err := domain.NewStatus(req.Status)
+func (s *JobGrpcServer) CreateJob(ctx context.Context, req *generated2.CreateJobRequest) (*generated2.CreateJobResponse, error) {
+	newStatus, err := domain2.NewStatus(req.Status)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid status: %s", req.Status)
 	}
 
 	jobOutput, err := s.crtJobUc.Execute(ctx, newStatus)
 	if err != nil {
-		if errors.Is(err, domain.ErrJobInvalidData) {
+		if errors.Is(err, domain2.ErrJobInvalidData) {
 			return nil, status.Errorf(codes.InvalidArgument, "invalid status: %s", req.Status)
 		}
 		return nil, status.Errorf(codes.Internal, "Internal Server Error")
@@ -32,7 +32,7 @@ func (s *JobGrpcServer) CreateJob(ctx context.Context, req *generated.CreateJobR
 
 	t := timestamppb.New(jobOutput.CreatedAt)
 
-	resp := generated.CreateJobResponse{
+	resp := generated2.CreateJobResponse{
 		Id:        int32(jobOutput.Id),
 		Status:    jobOutput.Status.String(),
 		CreatedAt: t,
@@ -41,17 +41,17 @@ func (s *JobGrpcServer) CreateJob(ctx context.Context, req *generated.CreateJobR
 	return &resp, nil
 }
 
-func (s *JobGrpcServer) GetJob(ctx context.Context, req *generated.GetJobRequest) (*generated.GetJobResponse, error) {
+func (s *JobGrpcServer) GetJob(ctx context.Context, req *generated2.GetJobRequest) (*generated2.GetJobResponse, error) {
 	jobOutput, err := s.rtrJobUc.Execute(ctx, int(req.Id))
 	if err != nil {
-		if errors.Is(err, domain.ErrJobNotFound) {
+		if errors.Is(err, domain2.ErrJobNotFound) {
 			return nil, status.Errorf(codes.NotFound, "Job not found: %d", req.Id)
 		}
 		return nil, status.Errorf(codes.Internal, "Internal Server Error")
 	}
 
 	t := timestamppb.New(jobOutput.CreatedAt)
-	resp := generated.GetJobResponse{
+	resp := generated2.GetJobResponse{
 		Id:        int32(jobOutput.Id),
 		Status:    jobOutput.Status.String(),
 		CreatedAt: t,
@@ -60,7 +60,7 @@ func (s *JobGrpcServer) GetJob(ctx context.Context, req *generated.GetJobRequest
 	return &resp, nil
 }
 
-func NewJobGrpcServer(crtJobUc domain.CreateJobUsecase, rtrJobUc domain.RetrieveJobByIdUsecase) *JobGrpcServer {
+func NewJobGrpcServer(crtJobUc domain2.CreateJobUsecase, rtrJobUc domain2.RetrieveJobByIdUsecase) *JobGrpcServer {
 	return &JobGrpcServer{
 		crtJobUc: crtJobUc,
 		rtrJobUc: rtrJobUc,

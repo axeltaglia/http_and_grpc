@@ -1,12 +1,12 @@
 package main
 
 import (
-	grpc2 "claude_server/jobs/grpc"
-	"claude_server/jobs/grpc/generated"
-	"claude_server/jobs/handlers"
-	"claude_server/jobs/repository"
-	"claude_server/jobs/usecases"
-	"claude_server/server"
+	grpc2 "claude_server/internal/jobs/grpc"
+	"claude_server/internal/jobs/grpc/generated"
+	handlers2 "claude_server/internal/jobs/handlers"
+	repository2 "claude_server/internal/jobs/repository"
+	usecases2 "claude_server/internal/jobs/usecases"
+	"claude_server/internal/server"
 	"context"
 	"fmt"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -19,7 +19,9 @@ import (
 )
 
 func main() {
-	dbUrl := "postgres://user:pass@localhost:8666/jobsdb"
+	dbUrl := os.Getenv("DB_URL")
+	redisAddr := os.Getenv("REDIS_ADDR")
+	redisPassword := os.Getenv("REDIS_PASSWORD")
 	pool, pgErr := pgxpool.New(context.Background(), dbUrl)
 	if pgErr != nil {
 		fmt.Fprintf(os.Stderr, "Unable to connect to database: %v\n", pgErr)
@@ -28,19 +30,19 @@ func main() {
 	defer pool.Close()
 
 	rdb := redis.NewClient(&redis.Options{
-		Addr:     "localhost:6379",
-		Password: "",
+		Addr:     redisAddr,
+		Password: redisPassword,
 		DB:       0,
 	})
 	defer rdb.Close()
-	pgRepo := repository.NewPgJobRepository(pool)
-	cachedRepo := repository.NewRedisRepository(rdb, pgRepo)
+	pgRepo := repository2.NewPgJobRepository(pool)
+	cachedRepo := repository2.NewRedisRepository(rdb, pgRepo)
 
-	createJobUsecase := usecases.NewCreateJobUsecase(cachedRepo)
-	retrieveJobUsecase := usecases.NewRetrieveJobByIdUsecase(cachedRepo)
+	createJobUsecase := usecases2.NewCreateJobUsecase(cachedRepo)
+	retrieveJobUsecase := usecases2.NewRetrieveJobByIdUsecase(cachedRepo)
 
-	createJobHandler := handlers.NewCreateJobHandler(createJobUsecase)
-	retrieveJobHandler := handlers.NewRetrieveJobHandler(retrieveJobUsecase)
+	createJobHandler := handlers2.NewCreateJobHandler(createJobUsecase)
+	retrieveJobHandler := handlers2.NewRetrieveJobHandler(retrieveJobUsecase)
 	apiServer := server.NewApiServer(createJobHandler, retrieveJobHandler)
 
 	// gRPC server

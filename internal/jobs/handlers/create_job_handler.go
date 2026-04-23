@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"claude_server/jobs/domain"
+	domain2 "claude_server/internal/jobs/domain"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -9,11 +9,11 @@ import (
 )
 
 type CreateJobHandler struct {
-	uc domain.CreateJobUsecase
+	uc domain2.CreateJobUsecase
 }
 
 type JobRequest struct {
-	Status domain.Status `json:"status"`
+	Status domain2.Status `json:"status"`
 }
 
 type JobResponse struct {
@@ -32,7 +32,7 @@ func (h *CreateJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	j, err := h.uc.Execute(r.Context(), req.Status)
 
 	if err != nil {
-		if errors.Is(err, domain.ErrJobInvalidData) {
+		if errors.Is(err, domain2.ErrJobInvalidData) {
 			w.WriteHeader(http.StatusBadRequest)
 			return
 		}
@@ -51,7 +51,7 @@ func (h *CreateJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-func NewCreateJobHandler(uc domain.CreateJobUsecase) *CreateJobHandler {
+func NewCreateJobHandler(uc domain2.CreateJobUsecase) *CreateJobHandler {
 	return &CreateJobHandler{
 		uc: uc,
 	}

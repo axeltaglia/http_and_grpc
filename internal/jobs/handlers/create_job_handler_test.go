@@ -2,8 +2,8 @@ package handlers_test
 
 import (
 	"bytes"
-	"claude_server/jobs/domain"
-	"claude_server/jobs/handlers"
+	domain2 "claude_server/internal/jobs/domain"
+	"claude_server/internal/jobs/handlers"
 	mocks "claude_server/mockery"
 	"context"
 	"encoding/json"
@@ -34,7 +34,7 @@ func TestCreateJobHandler_Handle_WithBadStatusResponse(t *testing.T) {
 func TestCreateJobHandler_Handler_WithUsecaseFailureInvalidStatus(t *testing.T) {
 	// arrange
 	uc := mocks.NewMockCreateJobUsecase(t)
-	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain.CreateJobOutput{}, domain.ErrJobInvalidData)
+	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain2.CreateJobOutput{}, domain2.ErrJobInvalidData)
 	c := handlers.NewCreateJobHandler(uc)
 
 	// act
@@ -50,7 +50,7 @@ func TestCreateJobHandler_Handler_WithUsecaseFailureInvalidStatus(t *testing.T) 
 func TestCreateJobHandler_Handler_WithUsecaseFailure(t *testing.T) {
 	// arrange
 	uc := mocks.NewMockCreateJobUsecase(t)
-	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain.CreateJobOutput{}, assert.AnError)
+	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain2.CreateJobOutput{}, assert.AnError)
 	c := handlers.NewCreateJobHandler(uc)
 
 	// act
@@ -66,7 +66,7 @@ func TestCreateJobHandler_Handler_WithUsecaseFailure(t *testing.T) {
 func TestCreateJobHandler_Handler_Success(t *testing.T) {
 	// arrange
 	uc := mocks.NewMockCreateJobUsecase(t)
-	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain.CreateJobOutput{
+	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain2.CreateJobOutput{
 		Id:        1,
 		Status:    0,
 		CreatedAt: time.Now(),

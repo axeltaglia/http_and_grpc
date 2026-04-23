@@ -1,7 +1,7 @@
 package usecases
 
 import (
-	"claude_server/jobs/domain"
+	domain "claude_server/internal/jobs/domain"
 	"context"
 	"fmt"
 )
@@ -22,9 +22,11 @@ func (u *CreateJobUsecase) Execute(ctx context.Context, status domain.Status) (d
 	}
 
 	return domain.CreateJobOutput{
-		Id:        job.GetID(),
-		Status:    job.GetStatus(),
-		CreatedAt: job.GetCreatedAt(),
+		JobFields: domain.JobFields{
+			Id:        job.GetID(),
+			Status:    job.GetStatus(),
+			CreatedAt: job.GetCreatedAt(),
+		},
 	}, rErr
 }
 

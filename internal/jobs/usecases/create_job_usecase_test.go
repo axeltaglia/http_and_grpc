@@ -1,8 +1,8 @@
 package usecases_test
 
 import (
-	"claude_server/jobs/domain"
-	"claude_server/jobs/usecases"
+	domain2 "claude_server/internal/jobs/domain"
+	"claude_server/internal/jobs/usecases"
 	mocks "claude_server/mockery"
 	"context"
 	"github.com/stretchr/testify/assert"
@@ -15,40 +15,40 @@ func TestCreateJobUsecase_Execute_WithJobInvalidData(t *testing.T) {
 	// arrange
 	r := mocks.NewMockRepository(t)
 	uc := usecases.NewCreateJobUsecase(r)
-	expected := domain.CreateJobOutput{}
+	expected := domain2.CreateJobOutput{}
 
 	// act
-	output, err := uc.Execute(context.Background(), domain.Status(100))
+	output, err := uc.Execute(context.Background(), domain2.Status(100))
 
 	// assert
 	assert.NotNil(t, err)
-	assert.ErrorIs(t, err, domain.ErrJobInvalidData)
+	assert.ErrorIs(t, err, domain2.ErrJobInvalidData)
 	assert.Equal(t, output, expected)
 }
 
 func TestCreateJobUsecase_Execute_WithRepositoryFailure(t *testing.T) {
 	// arrange
 	r := mocks.NewMockRepository(t)
-	r.EXPECT().Create(mock.Anything, mock.Anything).Return(nil, domain.ErrRepositoryFailure)
+	r.EXPECT().Create(mock.Anything, mock.Anything).Return(nil, domain2.ErrRepositoryFailure)
 	uc := usecases.NewCreateJobUsecase(r)
 	// act
-	output, err := uc.Execute(context.Background(), domain.Status(1))
+	output, err := uc.Execute(context.Background(), domain2.Status(1))
 
 	// assert
 	assert.NotNil(t, err)
-	assert.ErrorIs(t, err, domain.ErrRepositoryFailure)
-	assert.Equal(t, output, domain.CreateJobOutput{})
+	assert.ErrorIs(t, err, domain2.ErrRepositoryFailure)
+	assert.Equal(t, output, domain2.CreateJobOutput{})
 }
 
 func TestCreateJobUsecase_Execute_Success(t *testing.T) {
 	// arrange
-	expectedCreateJobOutput := domain.CreateJobOutput{
+	expectedCreateJobOutput := domain2.CreateJobOutput{
 		Id:        1,
-		Status:    domain.Status(1),
+		Status:    domain2.Status(1),
 		CreatedAt: time.Now(),
 	}
 
-	expectedJob := domain.Job{}
+	expectedJob := domain2.Job{}
 	expectedJob.SetCreatedAt(expectedCreateJobOutput.CreatedAt)
 	expectedJob.SetStatus(expectedCreateJobOutput.Status)
 	expectedJob.SetID(expectedCreateJobOutput.Id)
@@ -58,7 +58,7 @@ func TestCreateJobUsecase_Execute_Success(t *testing.T) {
 	uc := usecases.NewCreateJobUsecase(r)
 
 	// act
-	out, err := uc.Execute(context.Background(), domain.Status(1))
+	out, err := uc.Execute(context.Background(), domain2.Status(1))
 
 	// assert
 	assert.Nil(t, err)

@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"claude_server/jobs/domain"
+	domain2 "claude_server/internal/jobs/domain"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -11,7 +11,7 @@ import (
 )
 
 type RetrieveJobHandler struct {
-	uc domain.RetrieveJobByIdUsecase
+	uc domain2.RetrieveJobByIdUsecase
 }
 
 type RetrieveJobResponse struct {
@@ -32,7 +32,7 @@ func (h *RetrieveJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	job, err := h.uc.Execute(r.Context(), id)
 	if err != nil {
 		fmt.Println(err)
-		if errors.Is(err, domain.ErrJobNotFound) {
+		if errors.Is(err, domain2.ErrJobNotFound) {
 			w.WriteHeader(http.StatusNotFound)
 			return
 		}
@@ -51,7 +51,7 @@ func (h *RetrieveJobHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	return
 }
 
-func NewRetrieveJobHandler(uc domain.RetrieveJobByIdUsecase) *RetrieveJobHandler {
+func NewRetrieveJobHandler(uc domain2.RetrieveJobByIdUsecase) *RetrieveJobHandler {
 	return &RetrieveJobHandler{
 		uc: uc,
 	}

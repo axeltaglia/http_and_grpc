@@ -1,0 +1,38 @@
+version: '3.9'
+services:
+  http_server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      DB_URL: postgres://user:pass@postgres:5432/jobsdb
+      REDIS_ADDR: cache:6379
+      REDIS_PASSWORD: pass
+    depends_on:
+      - postgres
+      - cache
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: jobsdb
+    volumes:
+      - ./dbData:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5435:5432"
+  cache:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass pass --appendonly yes
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
