@@ -67,9 +67,11 @@ func TestCreateJobHandler_Handler_Success(t *testing.T) {
 	// arrange
 	uc := mocks.NewMockCreateJobUsecase(t)
 	uc.EXPECT().Execute(context.Background(), mock.Anything).Return(domain2.CreateJobOutput{
-		Id:        1,
-		Status:    0,
-		CreatedAt: time.Now(),
+		JobFields: domain2.JobFields{
+			Id:        1,
+			Status:    0,
+			CreatedAt: time.Now(),
+		},
 	}, nil)
 	c := handlers.NewCreateJobHandler(uc)
 

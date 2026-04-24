@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: claude-api-config
+data:
+  DB_HOST: "host.minikube.internal"
+  DB_PORT: "5435"
+  DB_NAME: "jobsdb"
+  REDIS_ADDR: "host.minikube.internal:6379"

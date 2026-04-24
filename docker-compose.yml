@@ -8,8 +8,12 @@ services:
       - "8080:8080"
       - "50051:50051"
     environment:
-      DB_URL: postgres://user:pass@postgres:5432/jobsdb
-      REDIS_ADDR: cache:6379
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: user
+      DB_PASS: pass
+      DB_NAME: jobsdb
+      REDIS_ADDR: cache:637
       REDIS_PASSWORD: pass
     depends_on:
       - postgres

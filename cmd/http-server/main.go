@@ -19,9 +19,13 @@ import (
 )
 
 func main() {
-	dbUrl := os.Getenv("DB_URL")
-	redisAddr := os.Getenv("REDIS_ADDR")
-	redisPassword := os.Getenv("REDIS_PASSWORD")
+	// DB connection
+	dbUser := os.Getenv("DB_USER")
+	dbPass := os.Getenv("DB_PASS")
+	dbHost := os.Getenv("DB_HOST")
+	dbPort := os.Getenv("DB_PORT")
+	dbName := os.Getenv("DB_NAME")
+	dbUrl := fmt.Sprintf("postgres://%s:%s@%s:%s/%s", dbUser, dbPass, dbHost, dbPort, dbName)
 	pool, pgErr := pgxpool.New(context.Background(), dbUrl)
 	if pgErr != nil {
 		fmt.Fprintf(os.Stderr, "Unable to connect to database: %v\n", pgErr)
@@ -29,12 +33,17 @@ func main() {
 	}
 	defer pool.Close()
 
+	// Cache connection
+	redisAddr := os.Getenv("REDIS_ADDR")
+	redisPassword := os.Getenv("REDIS_PASSWORD")
 	rdb := redis.NewClient(&redis.Options{
 		Addr:     redisAddr,
 		Password: redisPassword,
 		DB:       0,
 	})
 	defer rdb.Close()
+
+	// wiring
 	pgRepo := repository2.NewPgJobRepository(pool)
 	cachedRepo := repository2.NewRedisRepository(rdb, pgRepo)
 

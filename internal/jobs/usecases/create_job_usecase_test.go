@@ -43,9 +43,11 @@ func TestCreateJobUsecase_Execute_WithRepositoryFailure(t *testing.T) {
 func TestCreateJobUsecase_Execute_Success(t *testing.T) {
 	// arrange
 	expectedCreateJobOutput := domain2.CreateJobOutput{
-		Id:        1,
-		Status:    domain2.Status(1),
-		CreatedAt: time.Now(),
+		JobFields: domain2.JobFields{
+			Id:        1,
+			Status:    domain2.Status(1),
+			CreatedAt: time.Now(),
+		},
 	}
 
 	expectedJob := domain2.Job{}
