@@ -84,11 +84,12 @@ func (r *PgJobRepository) Update(ctx context.Context, job *domain2.Job) (*domain
 		s.String(), job.GetID(),
 	)
 	if err != nil {
+		if tag.RowsAffected() == 0 {
+			return nil, domain2.ErrJobNotFound
+		}
 		return nil, fmt.Errorf("%w: %w", domain2.ErrRepositoryFailure, err)
 	}
-	if tag.RowsAffected() == 0 {
-		return nil, domain2.ErrJobNotFound
-	}
+
 	return job, nil
 }
 
